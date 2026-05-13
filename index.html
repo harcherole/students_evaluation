@@ -1,0 +1,588 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans)}
+.diam{padding:1.5rem 0}
+.header{text-align:center;margin-bottom:2rem}
+.header-badge{display:inline-block;background:#EEEDFE;color:#3C3489;font-size:11px;font-weight:500;letter-spacing:.1em;padding:4px 14px;border-radius:50px;border:.5px solid #AFA9EC;margin-bottom:12px;text-transform:uppercase}
+.header h1{font-size:22px;font-weight:500;color:var(--color-text-primary);margin-bottom:6px}
+.header p{font-size:14px;color:var(--color-text-secondary);max-width:480px;margin:0 auto}
+.progress-bar-wrap{background:var(--color-background-secondary);border-radius:50px;height:6px;margin:1.5rem 0;overflow:hidden}
+.progress-bar-fill{height:100%;border-radius:50px;background:#7F77DD;transition:width .4s ease}
+.part-nav{display:flex;gap:6px;margin-bottom:1.5rem;flex-wrap:wrap}
+.part-pill{flex:1;min-width:120px;text-align:center;padding:8px 6px;border-radius:var(--border-radius-md);border:.5px solid var(--color-border-tertiary);font-size:12px;font-weight:500;color:var(--color-text-secondary);cursor:default;background:var(--color-background-primary)}
+.part-pill.active{background:#EEEDFE;border-color:#AFA9EC;color:#3C3489}
+.part-pill.done{background:var(--color-background-success);border-color:var(--color-border-success);color:var(--color-text-success)}
+.part-block{margin-bottom:2rem}
+.part-title{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.part-num{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;flex-shrink:0}
+.part-h{font-size:16px;font-weight:500;color:var(--color-text-primary)}
+.part-sub{font-size:13px;color:var(--color-text-secondary);margin-bottom:1.25rem;padding-left:38px}
+.qblock{background:var(--color-background-primary);border:.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1rem 1.25rem;margin-bottom:.75rem}
+.qlabel{font-size:13px;font-weight:500;color:var(--color-text-primary);margin-bottom:.75rem;line-height:1.5}
+.qnum{font-size:11px;color:var(--color-text-tertiary);margin-bottom:4px;font-weight:500}
+textarea{width:100%;resize:vertical;min-height:72px;font-size:13px;padding:8px 10px;border-radius:var(--border-radius-md);border:.5px solid var(--color-border-secondary);background:var(--color-background-secondary);color:var(--color-text-primary);font-family:var(--font-sans);line-height:1.5}
+textarea:focus{outline:none;border-color:#7F77DD}
+.radio-group,.check-group{display:flex;flex-direction:column;gap:6px}
+.radio-opt,.check-opt{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:var(--border-radius-md);border:.5px solid var(--color-border-tertiary);cursor:pointer;font-size:13px;color:var(--color-text-primary);background:var(--color-background-primary);transition:background .15s,border-color .15s}
+.radio-opt:hover,.check-opt:hover{background:var(--color-background-secondary)}
+.radio-opt.selected,.check-opt.selected{background:#EEEDFE;border-color:#AFA9EC;color:#3C3489}
+.radio-opt input,.check-opt input{display:none}
+.tech-tabs{display:flex;gap:6px;margin-bottom:.75rem}
+.tech-tab{padding:5px 14px;border-radius:50px;border:.5px solid var(--color-border-secondary);font-size:12px;cursor:pointer;color:var(--color-text-secondary);background:var(--color-background-primary)}
+.tech-tab.active{background:#EEEDFE;border-color:#AFA9EC;color:#3C3489;font-weight:500}
+.tech-section{display:none}
+.tech-section.show{display:block}
+.footer-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:1.5rem;padding-top:1.5rem;border-top:.5px solid var(--color-border-tertiary)}
+.btn-primary{background:#7F77DD;color:#fff;border:none;padding:10px 24px;border-radius:var(--border-radius-md);font-size:14px;font-weight:500;cursor:pointer}
+.btn-primary:hover{background:#534AB7}
+.btn-ghost{background:var(--color-background-primary);color:var(--color-text-secondary);border:.5px solid var(--color-border-secondary);padding:10px 20px;border-radius:var(--border-radius-md);font-size:14px;cursor:pointer}
+.btn-ghost:hover{background:var(--color-background-secondary)}
+.result-wrap{display:none;text-align:center;padding:2rem 0}
+.result-profile-badge{display:inline-block;padding:10px 28px;border-radius:50px;font-size:15px;font-weight:500;margin:1rem 0}
+.score-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:1.5rem 0;text-align:left}
+.score-card{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:.875rem 1rem}
+.score-card-label{font-size:11px;color:var(--color-text-secondary);margin-bottom:4px;font-weight:500}
+.score-card-val{font-size:22px;font-weight:500;color:var(--color-text-primary)}
+.bar-row{margin-bottom:.75rem}
+.bar-label{display:flex;justify-content:space-between;font-size:12px;color:var(--color-text-secondary);margin-bottom:4px}
+.bar-track{height:6px;background:var(--color-background-secondary);border-radius:50px;overflow:hidden}
+.bar-fill{height:100%;border-radius:50px;transition:width .8s ease}
+.profil-card{background:var(--color-background-primary);border:.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1.25rem;margin-top:1.5rem;text-align:left}
+.profil-card h3{font-size:15px;font-weight:500;margin-bottom:.5rem;color:var(--color-text-primary)}
+.profil-card p{font-size:13px;color:var(--color-text-secondary);line-height:1.65}
+.tag-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:.75rem}
+.tag{font-size:11px;padding:3px 10px;border-radius:50px;border:.5px solid}
+.copy-btn{width:100%;margin-top:1rem;padding:11px;border-radius:var(--border-radius-md);background:var(--color-background-secondary);border:.5px solid var(--color-border-secondary);font-size:13px;color:var(--color-text-secondary);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+.copy-btn:hover{background:var(--color-background-primary);border-color:var(--color-border-primary)}
+.copy-msg{font-size:12px;color:var(--color-text-success);text-align:center;height:16px;margin-top:4px}
+input[type=range]{width:100%}
+.range-wrap{display:flex;align-items:center;gap:12px}
+.range-val{font-size:13px;font-weight:500;color:#7F77DD;min-width:32px}
+</style>
+
+<div class="diam">
+<h2 class="sr-only">Test D.I.A.M — Diagnostic IA pour les membres du groupe WhatsApp</h2>
+
+<div class="header">
+  <span class="header-badge">Groupe WhatsApp IA</span>
+  <h1>Test D.I.A.M</h1>
+  <p>Diagnostic d'Intelligence, d'Aptitude &amp; de Motivation — 4 parties · ~15 minutes</p>
+</div>
+
+<div class="progress-bar-wrap">
+  <div class="progress-bar-fill" id="progressBar" style="width:0%"></div>
+</div>
+
+<div class="part-nav">
+  <div class="part-pill active" id="nav1"><i class="ti ti-flame" aria-hidden="true"></i> Motivation</div>
+  <div class="part-pill" id="nav2"><i class="ti ti-bulb" aria-hidden="true"></i> Culture IA</div>
+  <div class="part-pill" id="nav3"><i class="ti ti-brain" aria-hidden="true"></i> Logique</div>
+  <div class="part-pill" id="nav4"><i class="ti ti-code" aria-hidden="true"></i> Technique</div>
+</div>
+
+<div id="formArea">
+
+<!-- ══ PARTIE 1 ══ -->
+<div class="part-block" id="part1">
+  <div class="part-title">
+    <div class="part-num" style="background:#EEEDFE;color:#3C3489">1</div>
+    <span class="part-h">Motivation &amp; Vision</span>
+  </div>
+  <p class="part-sub">La motivation bat souvent le talent — identifions les passionnés.</p>
+
+  <div class="qblock">
+    <p class="qnum">Question 1 / 5</p>
+    <p class="qlabel">Pourquoi voulez-vous apprendre l'IA ?</p>
+    <textarea id="q1_1" placeholder="Expliquez votre motivation profonde..."></textarea>
+  </div>
+
+  <div class="qblock">
+    <p class="qnum">Question 2 / 5</p>
+    <p class="qlabel">Que souhaitez-vous devenir dans les 3 prochaines années ?</p>
+    <textarea id="q1_2" placeholder="Votre vision professionnelle..."></textarea>
+  </div>
+
+  <div class="qblock">
+    <p class="qnum">Question 3 / 5</p>
+    <p class="qlabel">Combien d'heures par semaine pouvez-vous consacrer à votre apprentissage ?</p>
+    <div class="radio-group" id="rg_hours">
+      <label class="radio-opt" onclick="selectRadio(this,'rg_hours','h1')"><input type="radio" value="h1">Moins de 2h</label>
+      <label class="radio-opt" onclick="selectRadio(this,'rg_hours','h2')"><input type="radio" value="h2">2h à 5h</label>
+      <label class="radio-opt" onclick="selectRadio(this,'rg_hours','h3')"><input type="radio" value="h3">5h à 10h</label>
+      <label class="radio-opt" onclick="selectRadio(this,'rg_hours','h4')"><input type="radio" value="h4">Plus de 10h</label>
+    </div>
+  </div>
+
+  <div class="qblock">
+    <p class="qnum">Question 4 / 5</p>
+    <p class="qlabel">Avez-vous déjà abandonné une formation en ligne ? Si oui, pourquoi ?</p>
+    <textarea id="q1_4" placeholder="Soyez honnête — cela nous aide à mieux vous accompagner..."></textarea>
+  </div>
+
+  <div class="qblock">
+    <p class="qnum">Question 5 / 5</p>
+    <p class="qlabel">Êtes-vous prêt(e) à... (cochez tout ce qui vous correspond)</p>
+    <div class="check-group" id="cg_ready">
+      <label class="check-opt" onclick="toggleCheck(this,'cg_ready')"><input type="checkbox" value="equipe">Travailler en équipe</label>
+      <label class="check-opt" onclick="toggleCheck(this,'cg_ready')"><input type="checkbox" value="actif">Participer activement</label>
+      <label class="check-opt" onclick="toggleCheck(this,'cg_ready')"><input type="checkbox" value="aide">Aider les autres membres</label>
+      <label class="check-opt" onclick="toggleCheck(this,'cg_ready')"><input type="checkbox" value="projets">Réaliser des projets concrets</label>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PARTIE 2 ══ -->
+<div class="part-block" id="part2" style="display:none">
+  <div class="part-title">
+    <div class="part-num" style="background:#E1F5EE;color:#085041">2</div>
+    <span class="part-h">Culture numérique &amp; IA</span>
+  </div>
+  <p class="part-sub">Mesurer votre exposition au domaine de l'intelligence artificielle.</p>
+
+  <div class="qblock">
+    <p class="qnum">Question 1 / 5</p>
+    <p class="qlabel">Quelle est la différence entre Intelligence Artificielle, Machine Learning et Deep Learning ?</p>
+    <textarea id="q2_1" placeholder="Expliquez avec vos propres mots..."></textarea>
+  </div>
+
+  <div class="qblock">
+    <p class="qnum">Question 2 / 5</p>
+    <p class="qlabel">Citez 3 outils IA que vous connaissez (même si vous ne les maîtrisez pas encore).</p>
+    <textarea id="q2_2" placeholder="Outil 1, Outil 2, Outil 3..."></textarea>
+  </div>
+
+  <div class="qblock">
+    <p class="qnum">Question 3 / 5</p>
+    <p class="qlabel">Avez-vous déjà utilisé l'un de ces outils ? (cochez)</p>
+    <div class="check-group" id="cg_tools">
+      <label class="check-opt" onclick="toggleCheck(this,'cg_tools')"><input type="checkbox" value="chatgpt">ChatGPT</label>
+      <label class="check-opt" onclick="toggleCheck(this,'cg_tools')"><input type="checkbox" value="gemini">Gemini</label>
+      <label class="check-opt" onclick="toggleCheck(this,'cg_tools')"><input type="checkbox" value="claude">Claude</label>
+      <label class="check-opt" onclick="toggleCheck(this,'cg_tools')"><input type="checkbox" value="github">GitHub</label>
+    </div>
+  </div>
+
+  <div class="qblock">
+    <p class="qnum">Question 4 / 5</p>
+    <p class="qlabel">Que signifie "dataset" ? Donnez un exemple concret.</p>
+    <textarea id="q2_4" placeholder="Définition + exemple..."></textarea>
+  </div>
+
+  <div class="qblock">
+    <p class="qnum">Question 5 / 5</p>
+    <p class="qlabel">Selon vous, comment l'IA pourrait concrètement aider le Gabon ?</p>
+    <textarea id="q2_5" placeholder="Soyez précis et créatif..."></textarea>
+  </div>
+</div>
+
+<!-- ══ PARTIE 3 ══ -->
+<div class="part-block" id="part3" style="display:none">
+  <div class="part-title">
+    <div class="part-num" style="background:#FAEEDA;color:#633806">3</div>
+    <span class="part-h">Logique &amp; Résolution de problèmes</span>
+  </div>
+  <p class="part-sub">Identifier les esprits analytiques — il n'y a pas de mauvaise réponse, seulement des façons de penser.</p>
+
+  <div class="qblock">
+    <p class="qnum">Question 1 / 4</p>
+    <p class="qlabel">Si un modèle IA apprend à partir de mauvaises données, que peut-il se passer ?</p>
+    <textarea id="q3_1" placeholder="Analysez le problème et ses conséquences..."></textarea>
+  </div>
+
+  <div class="qblock">
+    <p class="qnum">Question 2 / 4</p>
+    <p class="qlabel">Vous devez prédire le rendement agricole au Gabon. Quelles données pourraient être utiles ?</p>
+    <textarea id="q3_2" placeholder="Listez et expliquez votre raisonnement..."></textarea>
+  </div>
+
+  <div class="qblock">
+    <p class="qnum">Question 3 / 4</p>
+    <p class="qlabel">Un étudiant ne comprend pas Python. Comment l'aideriez-vous concrètement ?</p>
+    <textarea id="q3_3" placeholder="Décrivez votre approche pédagogique..."></textarea>
+  </div>
+
+  <div class="qblock">
+    <p class="qnum">Question 4 / 4</p>
+    <p class="qlabel">Expliquez simplement ce qu'est un algorithme — comme si vous parliez à quelqu'un qui n'a jamais touché un ordinateur.</p>
+    <textarea id="q3_4" placeholder="Utilisez une analogie du quotidien..."></textarea>
+  </div>
+</div>
+
+<!-- ══ PARTIE 4 ══ -->
+<div class="part-block" id="part4" style="display:none">
+  <div class="part-title">
+    <div class="part-num" style="background:#FCEBEB;color:#791F1F">4</div>
+    <span class="part-h">Niveau technique <span style="font-size:12px;font-weight:400;color:var(--color-text-secondary)">(optionnel — non éliminatoire)</span></span>
+  </div>
+  <p class="part-sub">Choisissez votre niveau puis répondez aux questions de cette section.</p>
+
+  <div class="tech-tabs">
+    <div class="tech-tab active" id="tab_deb" onclick="switchTab('deb')">Débutant</div>
+    <div class="tech-tab" id="tab_int" onclick="switchTab('int')">Intermédiaire</div>
+    <div class="tech-tab" id="tab_adv" onclick="switchTab('adv')">Avancé</div>
+  </div>
+
+  <div class="tech-section show" id="sec_deb">
+    <div class="qblock">
+      <p class="qnum">Question 1 / 3</p>
+      <p class="qlabel">Qu'est-ce qu'une variable en programmation ?</p>
+      <textarea id="q4_d1" placeholder="Expliquez simplement..."></textarea>
+    </div>
+    <div class="qblock">
+      <p class="qnum">Question 2 / 3</p>
+      <p class="qlabel">Qu'est-ce qu'une boucle ? À quoi ça sert ?</p>
+      <textarea id="q4_d2" placeholder="Donnez un exemple..."></textarea>
+    </div>
+    <div class="qblock">
+      <p class="qnum">Question 3 / 3</p>
+      <p class="qlabel">Avez-vous déjà écrit du code ? Si oui, dans quel langage et pour quoi faire ?</p>
+      <div class="radio-group" id="rg_code">
+        <label class="radio-opt" onclick="selectRadio(this,'rg_code','c0')"><input type="radio" value="c0">Non, jamais</label>
+        <label class="radio-opt" onclick="selectRadio(this,'rg_code','c1')"><input type="radio" value="c1">Oui, un peu (HTML, VBA, formules Excel…)</label>
+        <label class="radio-opt" onclick="selectRadio(this,'rg_code','c2')"><input type="radio" value="c2">Oui, en Python / JavaScript / autre</label>
+        <label class="radio-opt" onclick="selectRadio(this,'rg_code','c3')"><input type="radio" value="c3">Oui, régulièrement et sur des projets réels</label>
+      </div>
+    </div>
+  </div>
+
+  <div class="tech-section" id="sec_int">
+    <div class="qblock">
+      <p class="qnum">Question 1 / 3</p>
+      <p class="qlabel">Quelle est la différence entre une liste et un dictionnaire en Python ?</p>
+      <textarea id="q4_i1" placeholder="Expliquez la différence avec un exemple..."></textarea>
+    </div>
+    <div class="qblock">
+      <p class="qnum">Question 2 / 3</p>
+      <p class="qlabel">Qu'est-ce qu'une API ? Comment l'utilise-t-on ?</p>
+      <textarea id="q4_i2" placeholder="Définition + cas d'usage..."></textarea>
+    </div>
+    <div class="qblock">
+      <p class="qnum">Question 3 / 3</p>
+      <p class="qlabel">Que fait la librairie Pandas ? Donnez 2 exemples d'utilisation.</p>
+      <textarea id="q4_i3" placeholder="Répondez avec exemples concrets..."></textarea>
+    </div>
+  </div>
+
+  <div class="tech-section" id="sec_adv">
+    <div class="qblock">
+      <p class="qnum">Question 1 / 3</p>
+      <p class="qlabel">Quelle est la différence entre Random Forest et XGBoost ?</p>
+      <textarea id="q4_a1" placeholder="Comparez les deux algorithmes..."></textarea>
+    </div>
+    <div class="qblock">
+      <p class="qnum">Question 2 / 3</p>
+      <p class="qlabel">Qu'est-ce que l'overfitting ? Comment le détecter et le corriger ?</p>
+      <textarea id="q4_a2" placeholder="Définition + méthodes de correction..."></textarea>
+    </div>
+    <div class="qblock">
+      <p class="qnum">Question 3 / 3</p>
+      <p class="qlabel">Comment évaluez-vous un modèle de classification ? Citez les métriques clés.</p>
+      <textarea id="q4_a3" placeholder="Métriques + interprétation..."></textarea>
+    </div>
+  </div>
+</div>
+
+</div><!-- /formArea -->
+
+<div class="footer-actions" id="footerActions">
+  <button class="btn-ghost" id="btnPrev" onclick="prevPart()" style="visibility:hidden">Précédent</button>
+  <span style="font-size:12px;color:var(--color-text-tertiary)" id="partLabel">Partie 1 / 4</span>
+  <button class="btn-primary" id="btnNext" onclick="nextPart()">Suivant →</button>
+</div>
+
+<!-- ══ RÉSULTATS ══ -->
+<div class="result-wrap" id="resultWrap">
+  <div style="font-size:36px;margin-bottom:.5rem" id="resultIcon">🎯</div>
+  <h2 style="font-size:20px;font-weight:500;color:var(--color-text-primary);margin-bottom:4px" id="resultTitle">Votre profil</h2>
+  <div class="result-profile-badge" id="profileBadge"></div>
+
+  <div class="score-grid">
+    <div class="score-card">
+      <div class="score-card-label">Score global</div>
+      <div class="score-card-val" id="scoreTotal">—</div>
+    </div>
+    <div class="score-card">
+      <div class="score-card-label">Motivation</div>
+      <div class="score-card-val" id="scoreMotiv">—</div>
+    </div>
+    <div class="score-card">
+      <div class="score-card-label">Culture IA</div>
+      <div class="score-card-val" id="scoreCulture">—</div>
+    </div>
+    <div class="score-card">
+      <div class="score-card-label">Logique</div>
+      <div class="score-card-val" id="scoreLogic">—</div>
+    </div>
+  </div>
+
+  <div style="margin-bottom:1rem">
+    <div class="bar-row">
+      <div class="bar-label"><span>Motivation &amp; Vision</span><span id="barMotivPct">0%</span></div>
+      <div class="bar-track"><div class="bar-fill" id="barMotiv" style="width:0%;background:#7F77DD"></div></div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label"><span>Culture numérique &amp; IA</span><span id="barCulturePct">0%</span></div>
+      <div class="bar-track"><div class="bar-fill" id="barCulture" style="width:0%;background:#1D9E75"></div></div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label"><span>Logique &amp; Résolution</span><span id="barLogicPct">0%</span></div>
+      <div class="bar-track"><div class="bar-fill" id="barLogic" style="width:0%;background:#BA7517"></div></div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label"><span>Niveau technique</span><span id="barTechPct">0%</span></div>
+      <div class="bar-track"><div class="bar-fill" id="barTech" style="width:0%;background:#E24B4A"></div></div>
+    </div>
+  </div>
+
+  <div class="profil-card">
+    <h3 id="profilTitle">Analyse de votre profil</h3>
+    <p id="profilDesc"></p>
+    <div class="tag-row" id="profilTags"></div>
+  </div>
+
+  <button class="copy-btn" onclick="copyResult()">
+    <i class="ti ti-copy" aria-hidden="true"></i>
+    Copier le résumé pour WhatsApp
+  </button>
+  <div class="copy-msg" id="copyMsg"></div>
+
+  <button class="btn-ghost" style="width:100%;margin-top:.75rem" onclick="resetTest()">
+    Recommencer le test
+  </button>
+</div>
+</div>
+
+<script>
+var currentPart = 1;
+var totalParts = 4;
+var techLevel = 'deb';
+
+function selectRadio(el, groupId, val){
+  document.querySelectorAll('#'+groupId+' .radio-opt').forEach(function(o){o.classList.remove('selected')});
+  el.classList.add('selected');
+  el.dataset.val = val;
+}
+function toggleCheck(el, groupId){
+  el.classList.toggle('selected');
+}
+function switchTab(level){
+  techLevel = level;
+  ['deb','int','adv'].forEach(function(l){
+    document.getElementById('tab_'+l).classList.toggle('active', l===level);
+    document.getElementById('sec_'+l).classList.toggle('show', l===level);
+  });
+}
+
+function updateProgress(){
+  var pct = Math.round(((currentPart-1)/totalParts)*100);
+  document.getElementById('progressBar').style.width = pct+'%';
+  document.getElementById('partLabel').textContent = 'Partie '+currentPart+' / '+totalParts;
+  document.getElementById('btnPrev').style.visibility = currentPart===1 ? 'hidden':'visible';
+  document.getElementById('btnNext').textContent = currentPart===totalParts ? 'Voir mon profil ✓' : 'Suivant →';
+
+  ['nav1','nav2','nav3','nav4'].forEach(function(id,i){
+    var el=document.getElementById(id);
+    el.classList.remove('active','done');
+    if(i+1 < currentPart) el.classList.add('done');
+    if(i+1 === currentPart) el.classList.add('active');
+  });
+}
+
+function showPart(n){
+  for(var i=1;i<=4;i++){
+    var p=document.getElementById('part'+i);
+    if(p) p.style.display = i===n?'block':'none';
+  }
+  currentPart=n;
+  updateProgress();
+}
+
+function nextPart(){
+  if(currentPart < totalParts){
+    showPart(currentPart+1);
+    window.scrollTo(0,0);
+  } else {
+    computeScore();
+  }
+}
+function prevPart(){
+  if(currentPart > 1){ showPart(currentPart-1); window.scrollTo(0,0); }
+}
+
+function countWords(str){ return str.trim().split(/\s+/).filter(function(w){return w.length>0}).length; }
+
+function computeScore(){
+  var m=0, c=0, l=0, t=0;
+
+  var q11=document.getElementById('q1_1').value;
+  var q12=document.getElementById('q1_2').value;
+  var hoursEl=document.querySelector('#rg_hours .selected');
+  var hours=hoursEl?hoursEl.dataset.val:'';
+  var q14=document.getElementById('q1_4').value;
+  var readyCount=document.querySelectorAll('#cg_ready .selected').length;
+
+  if(countWords(q11)>=15) m+=25; else if(countWords(q11)>=5) m+=12;
+  if(countWords(q12)>=10) m+=20; else if(countWords(q12)>=3) m+=10;
+  if(hours==='h4') m+=20; else if(hours==='h3') m+=15; else if(hours==='h2') m+=8; else if(hours==='h1') m+=3;
+  if(countWords(q14)>=5) m+=10; else if(q14.trim().length>0) m+=5;
+  m += readyCount * 6;
+
+  var q21=document.getElementById('q2_1').value;
+  var q22=document.getElementById('q2_2').value;
+  var toolsCount=document.querySelectorAll('#cg_tools .selected').length;
+  var q24=document.getElementById('q2_4').value;
+  var q25=document.getElementById('q2_5').value;
+
+  if(countWords(q21)>=20) c+=25; else if(countWords(q21)>=8) c+=12;
+  if(countWords(q22)>=6) c+=20; else if(countWords(q22)>=2) c+=10;
+  c += toolsCount * 5;
+  if(countWords(q24)>=8) c+=15; else if(countWords(q24)>=2) c+=7;
+  if(countWords(q25)>=15) c+=20; else if(countWords(q25)>=5) c+=10;
+
+  var q31=document.getElementById('q3_1').value;
+  var q32=document.getElementById('q3_2').value;
+  var q33=document.getElementById('q3_3').value;
+  var q34=document.getElementById('q3_4').value;
+
+  if(countWords(q31)>=10) l+=25; else if(countWords(q31)>=3) l+=12;
+  if(countWords(q32)>=10) l+=25; else if(countWords(q32)>=3) l+=12;
+  if(countWords(q33)>=10) l+=25; else if(countWords(q33)>=3) l+=12;
+  if(countWords(q34)>=10) l+=25; else if(countWords(q34)>=3) l+=12;
+
+  var codeEl=document.querySelector('#rg_code .selected');
+  var code=codeEl?codeEl.dataset.val:'c0';
+
+  if(techLevel==='deb'){
+    var d1=document.getElementById('q4_d1').value;
+    var d2=document.getElementById('q4_d2').value;
+    if(countWords(d1)>=5) t+=35; else if(countWords(d1)>0) t+=15;
+    if(countWords(d2)>=5) t+=35; else if(countWords(d2)>0) t+=15;
+    if(code==='c3') t+=30; else if(code==='c2') t+=20; else if(code==='c1') t+=10;
+  } else if(techLevel==='int'){
+    var i1=document.getElementById('q4_i1').value;
+    var i2=document.getElementById('q4_i2').value;
+    var i3=document.getElementById('q4_i3').value;
+    if(countWords(i1)>=10) t+=33; else if(countWords(i1)>0) t+=15;
+    if(countWords(i2)>=8) t+=33; else if(countWords(i2)>0) t+=15;
+    if(countWords(i3)>=8) t+=34; else if(countWords(i3)>0) t+=15;
+  } else {
+    var a1=document.getElementById('q4_a1').value;
+    var a2=document.getElementById('q4_a2').value;
+    var a3=document.getElementById('q4_a3').value;
+    if(countWords(a1)>=15) t+=33; else if(countWords(a1)>0) t+=15;
+    if(countWords(a2)>=10) t+=33; else if(countWords(a2)>0) t+=15;
+    if(countWords(a3)>=10) t+=34; else if(countWords(a3)>0) t+=15;
+  }
+
+  m=Math.min(100,m); c=Math.min(100,c); l=Math.min(100,l); t=Math.min(100,t);
+  var total=Math.round((m*0.35)+(c*0.25)+(l*0.25)+(t*0.15));
+
+  showResult(m,c,l,t,total,techLevel);
+}
+
+function showResult(m,c,l,t,total,level){
+  document.getElementById('formArea').style.display='none';
+  document.getElementById('footerActions').style.display='none';
+  document.getElementById('resultWrap').style.display='block';
+
+  var profile, icon, desc, tags, badgeBg, badgeColor;
+
+  if(total>=80){
+    profile='Pionnier IA'; icon='🚀'; badgeBg='#EEEDFE'; badgeColor='#3C3489';
+    desc='Profil exceptionnel — motivation très forte, culture solide et bon esprit analytique. Vous êtes prêt(e) à aller vite et à aider le groupe à progresser. Nous comptons sur vous comme futur(e) mentor(e).';
+    tags=['Mentor potentiel','Projet avancé','Leadership technique'];
+  } else if(total>=60){
+    profile='Explorateur motivé'; icon='⚡'; badgeBg='#E1F5EE'; badgeColor='#085041';
+    desc='Très bon profil — vous avez la motivation et les bases pour réussir. Votre curiosité est un vrai atout. Avec un apprentissage structuré, vous progresserez rapidement.';
+    tags=['Apprentissage rapide','Curiosité forte','Bon potentiel'];
+  } else if(total>=40){
+    profile='Apprenant déterminé'; icon='🌱'; badgeBg='#FAEEDA'; badgeColor='#633806';
+    desc='Bon départ — votre motivation est présente même si les bases techniques restent à construire. La formation est faite pour vous ! L\'essentiel est votre engagement.';
+    tags=['Bases à construire','Motivation présente','Formation recommandée'];
+  } else {
+    profile='Découvreur curieux'; icon='🔍'; badgeBg='#FCEBEB'; badgeColor='#791F1F';
+    desc='Vous débutez — et c\'est parfaitement normal ! La curiosité est là, il faut maintenant construire les fondations. Commencez par les bases du numérique avant de vous lancer dans l\'IA.';
+    tags=['Fondamentaux d\'abord','Patience requise','Accompagnement intensif'];
+  }
+
+  document.getElementById('resultIcon').textContent=icon;
+  document.getElementById('resultTitle').textContent='Votre profil D.I.A.M';
+  var badge=document.getElementById('profileBadge');
+  badge.textContent=profile;
+  badge.style.background=badgeBg;
+  badge.style.color=badgeColor;
+  badge.style.border='.5px solid '+badgeColor+'44';
+
+  document.getElementById('scoreTotal').textContent=total+'%';
+  document.getElementById('scoreMotiv').textContent=m+'%';
+  document.getElementById('scoreCulture').textContent=c+'%';
+  document.getElementById('scoreLogic').textContent=l+'%';
+
+  setTimeout(function(){
+    document.getElementById('barMotiv').style.width=m+'%';
+    document.getElementById('barCulture').style.width=c+'%';
+    document.getElementById('barLogic').style.width=l+'%';
+    document.getElementById('barTech').style.width=t+'%';
+  },100);
+  document.getElementById('barMotivPct').textContent=m+'%';
+  document.getElementById('barCulturePct').textContent=c+'%';
+  document.getElementById('barLogicPct').textContent=l+'%';
+  document.getElementById('barTechPct').textContent=t+'%';
+
+  document.getElementById('profilTitle').textContent=icon+' '+profile;
+  document.getElementById('profilDesc').textContent=desc;
+
+  var tagRow=document.getElementById('profilTags');
+  tagRow.innerHTML='';
+  tags.forEach(function(tag){
+    var s=document.createElement('span');
+    s.className='tag';
+    s.textContent=tag;
+    s.style.background=badgeBg;
+    s.style.borderColor=badgeColor+'55';
+    s.style.color=badgeColor;
+    tagRow.appendChild(s);
+  });
+
+  var lvlLabel={'deb':'Débutant','int':'Intermédiaire','adv':'Avancé'}[level]||'Débutant';
+
+  window._resultSummary = [
+    '╔══ TEST D.I.A.M — Résultat ══╗',
+    'Profil : '+icon+' '+profile,
+    'Score global : '+total+'%',
+    '─────────────────────',
+    'Motivation & Vision : '+m+'%',
+    'Culture IA : '+c+'%',
+    'Logique & Résolution : '+l+'%',
+    'Niveau technique ('+lvlLabel+') : '+t+'%',
+    '─────────────────────',
+    desc,
+    '╚═══════════════════════╝'
+  ].join('\n');
+}
+
+function copyResult(){
+  if(navigator.clipboard && window._resultSummary){
+    navigator.clipboard.writeText(window._resultSummary).then(function(){
+      document.getElementById('copyMsg').textContent='Copié ! Collez dans WhatsApp.';
+      setTimeout(function(){document.getElementById('copyMsg').textContent=''},3000);
+    });
+  } else {
+    document.getElementById('copyMsg').textContent='Sélectionnez et copiez manuellement.';
+  }
+}
+
+function resetTest(){
+  currentPart=1;
+  document.querySelectorAll('textarea').forEach(function(t){t.value=''});
+  document.querySelectorAll('.selected').forEach(function(el){el.classList.remove('selected')});
+  document.getElementById('formArea').style.display='block';
+  document.getElementById('footerActions').style.display='flex';
+  document.getElementById('resultWrap').style.display='none';
+  showPart(1);
+  switchTab('deb');
+}
+
+updateProgress();
+</script>
